@@ -10,7 +10,9 @@ check_environment.py
 
 # Ignore Pipfile.lock
 *.lock
-**/.egg-info/
+
+# Python packaging metadata
+*.egg-info/
 
 # Ignore node_modules directory
 node_modules/
