@@ -1,7 +1,12 @@
 ### Overview
 
-Knowledge Graph Tools contain CLI tools written in `python` to create a 
-knowledge graph for any `Github` repo:
+Knowledge Graph Tools repo contains methods written in `python` to 
+create a knowledge graph for any `Github` repo. Initially 
+developed in a Jupyter notebook, these tools can be accessed via the:
+- cli, eg.
+  - `> kgtools repo <repo> stats`
+  - `> kgtools repo <repo> file_types`, or
+2. `Gradio` UI
 
 ```
 GitHub Repo
@@ -58,23 +63,25 @@ NEO4J_PASSWORD=pw-for-your-neo4j-dbms
 GITHUB_TOKEN=from-github
 ```
 
-2. Install Python packages from `Pipfile`
+2. Install Python packages using `uv add`
+
 ```
->pip install pipenv 
+>uv add
 
->pipenv install
-
->pipenv shell
-
->pipenv graph 
+>uv tree --depth 1 
 ```
 
 3. Repo structure
+
+- `>tree /a`
 
 ```
 	graphrag-code-kg/
 	│
 	├── pyproject.toml
+	├── .gitignore
+	├── uv.lock
+	├── LICENSE
 	├── README.md
 	├── .env
     │
@@ -86,18 +93,8 @@ GITHUB_TOKEN=from-github
 	│		├── services/                      # Backend integration APIs       
 	.               .          
 	│               ├─ cli/				       # Thin API interface layer 
-	.		.
-	│		├── schemas/			           # Software architecture schemas 
-	.		.
-	│		├── data_kg/                       # Database metadata ingestion
-	.               .
-	│		├── app_kg/                        # Business logic metadata ingestion
-	.               .
-	│		└── graph_queries/                 # Deterministic graph intelligence
 	.
-	├── tests/					               # Test-driven development repo 
+	├── diagrams/					           # PNGs, Mermaid, cypher queries
 	.
-	├── graphrag/                              # Graph-LLM interaction
-	.
-	└── docs/                                  # MkDocs code documentation site
+	└── doltgres/                              # git-like persistent storage
 ```
